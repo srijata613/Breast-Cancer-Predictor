@@ -1,0 +1,29 @@
+{% extends 'predictor/base.html' %}
+{% block content %}
+  <section class="card">
+    <h2>Enter Features ({{ feature_count }} total)</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="grid">
+        {{ form.as_p }}
+      </div>
+      <button type="submit" class="btn">Predict</button>
+    </form>
+  </section>
+
+  {% if prediction %}
+  <section class="result card">
+    <h3>Prediction</h3>
+    <p><strong>{{ prediction }}</strong></p>
+
+    {% if proba_dict %}
+    <h4>Class Probabilities:</h4>
+    <ul>
+      {% for cls, prob in proba_dict.items %}
+        <li>{{ cls }}: {{ prob }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+  {% endif %}
+{% endblock %}
